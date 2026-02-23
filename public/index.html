@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Список Завдань</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <div class="top-bar">
+      <h1>Список завдань</h1>
+      <button id="themeToggle" class="theme-btn">🌙</button>
+    </div>
+
+    <div class="input-group">
+      <input 
+        id="taskInput"
+        type="text"
+        placeholder="Введіть нове завдання..."
+        onkeypress="if(event.key === 'Enter') addTask()"
+      />
+      <button class="add-btn" onclick="addTask()">Додати</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <div class="footer">
+      <span id="counter"></span>
+
+      <div class="footer-controls">
+        <div class="filters">
+          <button onclick="setFilter('all')">Усі</button>
+          <button onclick="setFilter('active')">Активні</button>
+          <button onclick="setFilter('completed')">Виконані</button>
+        </div>
+
+        <button onclick="clearCompleted()" class="clear-btn">
+          Очистити виконані
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
